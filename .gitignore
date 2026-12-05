@@ -1,0 +1,23 @@
+# Secrets: never commit
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build output
+build/
+dist/
+*.spec
+
+# Local data
+*.db
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

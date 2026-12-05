@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="75.223" timestamp="2026-12-05T00:16:25.306217+05:30" hostname="<host>"><testcase classname="tests.test_live" name="test_FR_A1_loopback_receives_system_audio" time="3.762" /><testcase classname="tests.test_live" name="test_FR_T7_small_en_cpu_keeps_up_with_2x_speech" time="10.574" /><testcase classname="tests.test_live" name="test_E2E_capture_over_mcp_survives_server_restart" time="59.727"><failure message="assert (0.21428571428571427 &gt; 0.8)&#10; +  where 0.21428571428571427 = recall('Today we look at interfaces in SystemVerilog. An interface bundles the signals between the testbench and the design under test. A modport restricts the direction of each signal.', &quot;[00:00:00] She's using that technology to run a data center or data center. Who's main customers? [00:00:29] Next, th...rator puts transactions into a mailbox and the driver gets them out. A semaphore controls access to a shared resource.&quot;)&#10;[+2 more lines; full report in element text]">tmp_path = WindowsPath('<tmp>/pytest-237/test_E2E_capture_over_mcp_surv0')
+
+    @req("AC-1", "AC-4", "MCP-2", "MCP-3", "MCP-4", "FR-M5", "FR-M6", "FR-M4", "FR-A3", "FR-T1", "FR-T6",
+         "NFR-1", "FR-M1", "AC-2")
+    def test_E2E_capture_over_mcp_survives_server_restart(tmp_path):
+        sessions = tmp_path / "sessions"
+        # AC-1 / NFR-1: start returns fast and a session folder appears
+        r, took_start = asyncio.run(_call(sessions, "start_capture", {"name": "E2E interfaces", "model": "small.en"}))
+        assert r["ok"], r
+        folder = Path(r["folder"])
+        assert folder.is_dir() and took_start &lt; 5
+        # The MCP server process has now EXITED (client closed). Capture must still be running [FR-M5].
+        pid = json.loads((folder / "launch.json").read_text())["pid"]
+        assert winfind.pid_alive(pid)
+        _wait_log(folder, "Whisper: model=", 180)
+        # Lecture with a pause in the middle [FR-A3]
+        speak(LECTURE_A)
+        time.sleep(8)
+        speak(LECTURE_B)
+        time.sleep(1)
+        status, _ = asyncio.run(_call(sessions, "capture_status"))      # a NEW server instance [FR-M5]
+        assert status["state"] == "RUNNING" and status["folder"] == str(folder)
+        t = time.monotonic()
+        stopped, _ = asyncio.run(_call(sessions, "stop_capture", {"wait_seconds": 90}))
+        took_stop = time.monotonic() - t
+        assert stopped["state"] == "FINISHED" and stopped["ok"], stopped     # AC-4
+        done = json.loads((folder / "DONE").read_text())
+        lines = (folder / "transcript.txt").read_text(encoding="utf-8").splitlines()
+        log = (folder / "capture.log").read_text(encoding="utf-8")
+        save_evidence("E2E_mcp_capture", {"start_s": round(took_start, 2), "stop_s": round(took_stop, 2),
+                                          "done": done, "transcript": lines, "frames": stopped["frames"],
+                                          "folder_name": folder.name,
+                                          "recall_A": round(recall(LECTURE_A, " ".join(lines)), 3),
+                                          "recall_B": round(recall(LECTURE_B, " ".join(lines)), 3)})
+        assert re.fullmatch(r"\d{4}-\d\d-\d\d_\d{6}_E2E_interfaces", folder.name)     # FR-M1
+        assert took_stop &lt; 90                                                          # AC-4
+        assert done["status"] == "ok" and done["transcription_errors"] == 0
+        assert all(re.match(r"\[\d\d:\d\d:\d\d\] \S", l) for l in lines)              # FR-T6
+        assert len(lines) &gt;= 2                       # pause split the speech into separate lines [FR-A3]
+        ts = [int(l[1:3]) * 3600 + int(l[4:6]) * 60 + int(l[7:9]) for l in lines]
+        assert ts == sorted(ts) and ts[-1] - ts[0] &gt;= 8
+&gt;       assert recall(LECTURE_A, " ".join(lines)) &gt; 0.8 and recall(LECTURE_B, " ".join(lines)) &gt; 0.8   # AC-2
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert (0.21428571428571427 &gt; 0.8)
+E        +  where 0.21428571428571427 = recall('Today we look at interfaces in SystemVerilog. An interface bundles the signals between the testbench and the design under test. A modport restricts the direction of each signal.', "[00:00:00] She's using that technology to run a data center or data center. Who's main customers? [00:00:29] Next, th...rator puts transactions into a mailbox and the driver gets them out. A semaphore controls access to a shared resource.")
+E        +    where "[00:00:00] She's using that technology to run a data center or data center. Who's main customers? [00:00:29] Next, th...rator puts transactions into a mailbox and the driver gets them out. A semaphore controls access to a shared resource." = &lt;built-in method join of str object at 0x00007FF8029CBCC8&gt;(["[00:00:00] She's using that technology to run a data center or data center. Who's main customers?", '[00:00:29] Next...ator puts transactions into a mailbox and the driver gets them out. A semaphore controls access to a shared resource.'])
+E        +      where &lt;built-in method join of str object at 0x00007FF8029CBCC8&gt; = ' '.join
+
+tests\test_live.py:179: AssertionError</failure></testcase><testcase classname="tests.test_live" name="test_MCP_protocol_lists_four_tools" time="0.921" /></testsuite></testsuites>

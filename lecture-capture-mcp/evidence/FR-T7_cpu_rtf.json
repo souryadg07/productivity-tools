@@ -1,0 +1,13 @@
+{
+  "model": "small.en",
+  "device": "cpu/int8",
+  "beam": 5,
+  "window_s": 12,
+  "batch": 8,
+  "audio_s": 30.0,
+  "took_s": 12.77,
+  "rtf": 0.426,
+  "word_recall_of_spoken_prefix": 0.977,
+  "cpu_count": 16,
+  "text": "[00:00:00] Today we look at interfaces in SystemVerilog. An interface bundles the signals between the testbench and the design under test. A modboard restricts the direction of each signal. Next, the mailbox. The generator puts transactions into a mailbox and the driver gets them out. A semaphore controls access to a shared resource. Today we look at interfaces in SystemVerilog. An interface bundles the signals between the testbench and the design under test. A modboard restricts the direction of each signal. Next, the mailbox. The generator puts transactions into a mailbox and the driver gets them out. A semaphore controls access to a shared resource. Today we look at interfaces in SystemVerilog. An interface bundles the signals between the testbench and the design under test. A modboard restricts the direction of each signal. Next.\n"
+}

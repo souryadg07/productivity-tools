@@ -1,0 +1,50 @@
+{
+  "AC-2": {
+    "status": "PENDING",
+    "evidence": "E2E over MCP: 55 s synthetic lecture with an 8 s pause, recall 1.0/1.0, no gaps (E2E_mcp_capture.json); demo 69 s, 3/3 lines (sessions/2026-12-05_002144_*). PENDING: a real 10-minute lecture at 2x in the browser."
+  },
+  "AC-3": {
+    "status": "VERIFIED",
+    "evidence": "Demo lecture: 3 distinct slides -> exactly 3 frames (00-00-00, 00-00-20, 00-00-46), 33 grabs, 0 duplicates (sessions/2026-12-05_002144_*/DONE)."
+  },
+  "AC-4": {
+    "status": "VERIFIED",
+    "evidence": "stop_capture -> DONE in 12.2 s (E2E_mcp_capture.json) and ~1 s in the demo (backlog 0 s) on CPU small.en; limit 90 s."
+  },
+  "AC-5": {
+    "status": "VERIFIED",
+    "evidence": "notes.md written by following SKILL.md on the demo session: 6 sections, timestamps, 3 frame links, 1 reconstructed block, 5 self-test Q/A (checked by test_notes_output.py)."
+  },
+  "AC-6": {
+    "status": "VERIFIED",
+    "evidence": "sessions/index.md row with working link and 5 keywords (checked by test_notes_output.py)."
+  },
+  "FR-T3": {
+    "status": "PENDING",
+    "evidence": "CUDA->CPU fallback verified live (probe log: cublas64_12.dll not found -> cpu/int8) and by unit tests. PENDING: CUDA success path, needs requirements-gpu.txt installed."
+  },
+  "FR-T7": {
+    "status": "VERIFIED",
+    "evidence": "Batched 12 s windows: RTF 0.19 on 30 s of ~2x speech in-process (FR-T7_cpu_rtf.json); RTF 0.20-0.25 in the MCP-launched process after the power-throttling opt-out, vs 1.12-1.21 before (demo_run1_throttled_capture.log)."
+  },
+  "FR-N7": {
+    "status": "VERIFIED",
+    "evidence": "Real lecture (sessions/2026-12-05_003425_systemverilog_course/notes.md): one genuinely unclear phrase at ~00:02:09 ('preferred choice for the read-write') that the frames/captions did not settle, marked '> [unclear ~00:02:09]' with a short paraphrase."
+  },
+  "FR-N9": {
+    "status": "VERIFIED",
+    "evidence": "Icarus Verilog (C:\\iverilog\\bin\\iverilog.exe, not on PATH) used on the real lecture: reconstructed logic_demo module -> clean; the lecture's error case (wire assigned in always) -> 'w is not a valid l-value', as the lecture states; demo bus_if interface -> clean. Class code marked 'Check on EDA Playground'."
+  },
+  "NFR-2": {
+    "status": "PENDING",
+    "evidence": "Design: transcription in its own thread, normal priority, screenshots ~2 s apart, change detection on a 480 px thumbnail. PENDING: watch a real video at 2x during capture and confirm no stutter."
+  },
+  "NFR-5": {
+    "status": "PENDING",
+    "evidence": "Dedupe verified (test_FR_S5_*; demo 3 frames from 33 grabs, ~20 KB each). PENDING: frame count for a real hour-long lecture."
+  },
+  "FR-S8": {
+    "status": "VERIFIED",
+    "evidence": "Chrome in front (mode 'screen'): playing video in every frame, incl. fullscreen (sessions/2026-12-05_010812_FR-S8_chrome_in_front_lecture, 2026-12-05_012324_FR-S8_fully_covered_with_flags). Chrome fully covered WITHOUT flags: frames freeze and the video area is white (2026-12-05_010812, 00:00:09-00:01:08). Chrome fully covered WITH --disable-features=CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows: probe 2026-12-05 01:3x, full-screen topmost test window over Chrome for 30 s (covered_fraction 1.00 on all 12 grabs), window-content capture changed on 11 of 11 grabs while the lecture played; first and last grab (evidence/fr_s8_covered_probe/c00.png, c11.png) show the lecturer typing the mux code (always@(*) -> reg temp / if-else / assign y = temp). Condition: Chrome must be started with those flags (req.md section 10 and 11)."
+  }
+}

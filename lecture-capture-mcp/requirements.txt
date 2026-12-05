@@ -1,0 +1,8 @@
+# Lecture Capture MCP - runtime dependencies (req.md section 7)
+PyAudioWPatch     # FR-A1 WASAPI loopback capture
+faster-whisper    # FR-T1 local transcription
+numpy             # FR-A4 downmix, FR-S5 frame diff
+scipy             # FR-A4 resample to 16 kHz
+mss               # FR-S1 screenshots
+Pillow            # FR-S5 thumbnails, FR-S6 PNG output
+mcp               # section 4.5 FastMCP server

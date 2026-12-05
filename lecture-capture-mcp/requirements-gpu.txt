@@ -1,0 +1,4 @@
+# Optional: CUDA 12 runtime libraries for ctranslate2 (faster-whisper) GPU inference.
+# Without these, --device auto falls back to CPU int8 (FR-T3). capture.py adds their bin/ folders to the DLL path.
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*

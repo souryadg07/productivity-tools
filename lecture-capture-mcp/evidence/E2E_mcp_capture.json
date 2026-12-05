@@ -1,0 +1,26 @@
+{
+  "start_s": 2.72,
+  "stop_s": 9.06,
+  "done": {
+    "status": "ok",
+    "reason": "STOP file",
+    "ended": "2026-12-05T02:16:54",
+    "duration": "00:00:56",
+    "frames": 12,
+    "screens_grabbed": 26,
+    "screen_fallbacks": 0,
+    "transcript_lines": 2,
+    "chunks": 2,
+    "silent_chunks_skipped": 0,
+    "transcription_errors": 0,
+    "device": "cpu"
+  },
+  "transcript": [
+    "[00:00:00] Today we look at interfaces in SystemVerilog. An interface bundles the signals between the testbench and the design under test. a modport restricts the direction of each signal.",
+    "[00:00:31] Next, the mailbox. The generator puts transactions into a mailbox and the driver gets them out. A semaphore controls access to a shared resource. a modport restricts the direction of each"
+  ],
+  "frames": 12,
+  "folder_name": "2026-12-05_021557_E2E_interfaces",
+  "recall_A": 1.0,
+  "recall_B": 1.0
+}

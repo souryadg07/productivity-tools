@@ -1,0 +1,13 @@
+00:19:37 INFO [MainThread] Window: hwnd=984656 title='LCAP Demo Lecture - SystemVerilog L07'
+<repo>\capture.py:424: DeprecationWarning: mss.mss is deprecated and will be removed in a future release; use mss.MSS instead
+  with mss.mss() as sct:
+00:19:37 INFO [MainThread] Audio: loopback 'Speakers (Realtek(R) Audio) [Loopback]' 48000 Hz 2 ch
+00:19:37 INFO [MainThread] Capture running in <repo>\sessions\2026-12-05_001937_L07_interfaces_and_mailbox_DEMO
+00:19:40 WARNING [whisper] CUDA probe failed (exit 1):     return self.model.encode(features, to_cpu=to_cpu) |            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^ | RuntimeError: Library cublas64_12.dll is not found or cannot be loaded
+00:19:43 INFO [whisper] Whisper: model=small.en device=cpu compute=int8 batched window=12s
+00:20:13 INFO [whisper] chunk 00:00:08 audio=11.3s took=12.6s rtf=1.12 beam=5 backlog=13.5s words=39
+00:20:44 INFO [MainThread] Stopping (STOP file): finishing screenshots and audio
+00:20:44 INFO [MainThread] Finishing pending transcription (backlog 17s)
+00:20:48 INFO [whisper] chunk 00:00:22 audio=21.0s took=25.5s rtf=1.21 beam=5 backlog=17.3s words=76
+00:21:11 INFO [whisper] chunk 00:00:47 audio=17.3s took=22.5s rtf=1.30 beam=5 backlog=0.0s words=58
+00:21:11 INFO [MainThread] DONE {"status": "ok", "reason": "STOP file", "ended": "2026-12-05T00:21:11", "duration": "00:01:34", "frames": 3, "screens_grabbed": 34, "transcript_lines": 3, "chunks": 3, "silent_chunks_skipped": 0, "transcription_errors": 0, "device": "cpu"}

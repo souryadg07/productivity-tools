@@ -1,0 +1,15 @@
+# Python / env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Capture output: lecture audio/transcripts/screenshots (can be large and
+# usually show third-party course material). Keep your notes elsewhere.
+sessions/*
+!sessions/.gitkeep
+
+# OS / editor
+Thumbs.db
+.DS_Store
+*.lnk

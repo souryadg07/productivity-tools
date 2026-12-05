@@ -1,0 +1,25 @@
+{
+  "start_s": 2.62,
+  "stop_s": 15.13,
+  "done": {
+    "status": "ok",
+    "reason": "STOP file",
+    "ended": "2026-12-05T00:17:38",
+    "duration": "00:00:57",
+    "frames": 10,
+    "screens_grabbed": 23,
+    "transcript_lines": 2,
+    "chunks": 2,
+    "silent_chunks_skipped": 0,
+    "transcription_errors": 0,
+    "device": "cpu"
+  },
+  "transcript": [
+    "[00:00:00] She's using that technology to run a data center or data center. Who's main customers?",
+    "[00:00:29] Next, the mailbox. The generator puts transactions into a mailbox and the driver gets them out. A semaphore controls access to a shared resource."
+  ],
+  "frames": 10,
+  "folder_name": "2026-12-05_001641_E2E_interfaces",
+  "recall_A": 0.214,
+  "recall_B": 1.0
+}

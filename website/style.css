@@ -224,3 +224,14 @@ footer a { color: var(--ink); font-weight: 700; }
 .backlink { display:inline-block; margin: 8px 0 0; font-weight:700; text-decoration:none; color:var(--ink); }
 .backlink:hover{ text-decoration: underline 2px; }
 .dl-row { display:flex; gap:10px; flex-wrap:wrap; margin: 24px 0 10px; }
+
+/* ============ illustration-led tool cards (main page v2) ============ */
+.viz {
+  border: var(--border) solid var(--ink); border-radius: 12px;
+  background: #fbf9ee; box-shadow: var(--shadow-sm);
+  padding: 8px; margin-bottom: 18px;
+}
+.viz svg { display:block; width:100%; height:auto; }
+.card .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom: 6px; }
+.card .row h2 { font-family:var(--font-display); font-weight:700; font-size:1.7rem; letter-spacing:-0.02em; }
+.card .row .chip { margin:0; }

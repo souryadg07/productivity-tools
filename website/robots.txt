@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://souryadg07.github.io/productivity-tools/sitemap.xml

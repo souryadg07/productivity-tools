@@ -21,3 +21,9 @@ dist/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Working docs (design/plan notes, not shipped)
+docs/superpowers/
+
+# PyInstaller build logs
+build_*.log

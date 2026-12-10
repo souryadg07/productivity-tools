@@ -22,7 +22,11 @@ from capture import fmt_ts, session_folder_name
 
 HERE = Path(__file__).resolve().parent
 CAPTURE = HERE / "capture.py"
-SESSIONS = Path(os.environ.get("LECTURE_SESSIONS_DIR", HERE / "sessions"))
+FROZEN = getattr(sys, "frozen", False)
+# When frozen (PyInstaller onefile), __file__ lives in a temp bundle that is
+# wiped on exit, so keep sessions next to the exe instead.
+_BASE = Path(sys.executable).resolve().parent if FROZEN else HERE
+SESSIONS = Path(os.environ.get("LECTURE_SESSIONS_DIR", _BASE / "sessions"))
 
 # [FR-T2] tiny.en .. large-v3 (plus the multilingual and turbo variants faster-whisper ships)
 MODELS = {"tiny.en", "tiny", "base.en", "base", "small.en", "small", "medium.en", "medium",
@@ -193,7 +197,10 @@ def do_start_capture(name, window="", interval=2.0, model="small.en", root=None,
                     "windows": [t for _, t in winfind.list_windows()]}
     folder = root / session_folder_name(name or "lecture", dt.datetime.now())   # [FR-M1]
     (folder / "frames").mkdir(parents=True, exist_ok=True)
-    cmd = [sys.executable, str(CAPTURE), "--name", name or "lecture", "--folder", str(folder),
+    # Unfrozen: run "python capture.py ...". Frozen: re-run this exe with the
+    # hidden --capture-proc switch so the one binary serves both roles.
+    launcher = [sys.executable, "--capture-proc"] if FROZEN else [sys.executable, str(CAPTURE)]
+    cmd = [*launcher, "--name", name or "lecture", "--folder", str(folder),
            "--interval", str(interval), "--model", model, "--log-stderr", *extra_args]
     if window:
         cmd += ["--window", window]
@@ -277,4 +284,10 @@ async def stop_capture(wait_seconds: int = 90) -> dict:
 
 
 if __name__ == "__main__":
+    import multiprocessing
+    multiprocessing.freeze_support()   # safe no-op unfrozen; needed in the exe
+    # Hidden role switch: the frozen exe re-runs itself as the capture process.
+    if len(sys.argv) > 1 and sys.argv[1] == "--capture-proc":
+        import capture
+        sys.exit(capture.main(sys.argv[2:]))
     mcp.run()   # stdio

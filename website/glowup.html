@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GlowUp — guide · study tools</title>
+<meta name="description" content="How to install and use GlowUp: clean lecture-screenshot PDFs to print-ready black & white and pack slides per sheet." />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <span class="brand">study tools<span class="dot">.</span></span>
+  <a class="ghost" href="index.html">← all tools</a>
+</nav>
+
+<main class="wrap">
+
+  <header class="guide-hero lemon">
+    <span class="chip">pdf cleaner</span>
+    <h1>GlowUp</h1>
+    <p>Glow up your lecture PDFs: messy black-background screenshots become clean, print-ready black &amp; white, with several slides packed onto each sheet so you print fewer pages and burn less ink.</p>
+    <div class="dl-row">
+      <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/GlowUp.exe">download GlowUp.exe</a>
+    </div>
+  </header>
+
+  <div class="doc">
+
+    <div class="frame shot">
+      <img src="assets/glowup.webp" width="576" height="419"
+           alt="The GlowUp window: a drop area reading 'Drop PDF files here', with Slides, Quality and Binding margin controls below." />
+    </div>
+
+    <h2>what it does</h2>
+    <p>You give it a PDF of lecture screenshots (often with black letterbox bars and dark backgrounds). GlowUp:</p>
+    <ul>
+      <li>Inverts only the genuinely dark areas, so black bars and dark backgrounds turn white — while text, handwriting and coloured diagrams are left alone.</li>
+      <li>Packs several slides onto each output page in a neat grid, to save paper.</li>
+      <li>Optionally leaves a blank strip down the left of every page for spiral binding.</li>
+    </ul>
+    <p>Everything runs on your computer. Nothing is uploaded, and no account is needed.</p>
+
+    <h2>install</h2>
+    <ol>
+      <li>Click <a href="https://github.com/souryadg07/productivity-tools/releases/latest/download/GlowUp.exe"><b>download GlowUp.exe</b></a> (about 125 MB).</li>
+      <li>Double-click the downloaded file. There's nothing to install.</li>
+    </ol>
+    <div class="callout warn">
+      <b>Windows SmartScreen warning?</b> Because the app isn't code-signed, Windows may say "Windows protected your PC". Click <b>More info → Run anyway</b>. It's safe — it's just not signed with a paid certificate.
+    </div>
+    <h3>requirements</h3>
+    <ul>
+      <li>Windows 10 or 11, 64-bit.</li>
+      <li>No Python, no setup. The first launch takes a few seconds to unpack.</li>
+    </ul>
+
+    <h2>how to use</h2>
+    <ol>
+      <li>Open GlowUp. <b>Drag your PDFs onto the window</b>, or click it to browse.</li>
+      <li>Pick your options (below) before dropping, or leave the defaults.</li>
+      <li>For each file, a <b>Save as…</b> dialog appears — choose where to save the cleaned PDF (it suggests <code>yourfile_glowup.pdf</code>).</li>
+      <li>Drop several files at once and they process one after another.</li>
+    </ol>
+
+    <h3>the options</h3>
+    <ul>
+      <li><b>Slides per sheet</b> — 1, 2, 4 or 6. How many slides are packed onto each printed page. 4 is a good default for lecture decks.</li>
+      <li><b>Quality (DPI)</b> — 200 / 300 / 400. Higher is sharper but makes a bigger file. 300 is the sweet spot for printing.</li>
+      <li><b>Binding margin</b> — tick it to leave a blank strip on the left of every page (handy if you'll spiral-bind the printout). The number is the strip width as a percent of the page.</li>
+    </ul>
+
+    <h2>troubleshooting</h2>
+    <ul>
+      <li><b>Nothing happens when I double-click.</b> Give it 5–10 seconds the first time — a single-file app unpacks itself before the window appears.</li>
+      <li><b>My antivirus flagged it.</b> Unsigned single-file Python apps sometimes trip heuristic scanners. The code is open; you can build the exe yourself from the repo if you prefer.</li>
+      <li><b>A page looks wrong / too dark.</b> Try a different Quality, or a PDF exported at a higher resolution — very low-res screenshots have less for GlowUp to work with.</li>
+    </ul>
+
+    <div class="dl-row">
+      <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/GlowUp.exe">download GlowUp.exe</a>
+      <a class="btn secondary" href="index.html">← all tools</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

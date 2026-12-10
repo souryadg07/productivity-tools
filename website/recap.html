@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Recap — guide · study tools</title>
+<meta name="description" content="How to install and use Recap: capture a lecture into a transcript + screenshots and turn it into study notes, in Claude Code or Codex." />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <span class="brand">study tools<span class="dot">.</span></span>
+  <a class="ghost" href="index.html">← all tools</a>
+</nav>
+
+<main class="wrap">
+
+  <header class="guide-hero mint">
+    <span class="chip">for claude code / codex</span>
+    <h1>Recap</h1>
+    <p>Record a lecture playing in your browser — the system audio becomes a local transcript and the slides become de-duplicated screenshots — then let your AI turn it into tidy study notes. Recap is an MCP server for Claude Code and Codex.</p>
+    <div class="dl-row">
+      <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/Recap.zip">download Recap.zip</a>
+    </div>
+  </header>
+
+  <div class="doc">
+
+    <h2>what it does</h2>
+    <ul>
+      <li>Captures your computer's audio while a lecture plays and transcribes it on your machine with Whisper.</li>
+      <li>Takes screenshots and throws away near-duplicates, so you keep one clean image per slide.</li>
+      <li>Saves each run as a session folder (transcript + <code>frames/</code>). In Claude Code, the bundled <b>lecture-notes</b> skill turns that into mind-map style notes.</li>
+    </ul>
+
+    <h2>install</h2>
+    <ol>
+      <li>Click <a href="https://github.com/souryadg07/productivity-tools/releases/latest/download/Recap.zip"><b>download Recap.zip</b></a> and <b>unzip it</b> into a folder you'll keep (e.g. <code>Documents\Recap</code>).</li>
+      <li>Right-click <b>connect.ps1</b> → <b>Run with PowerShell</b>. (Or in a terminal, run the command below from that folder.)</li>
+      <li>Restart Claude Code / Codex so it picks up the new server.</li>
+    </ol>
+
+    <div class="term" aria-hidden="true">
+      <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+      <pre>&gt; <span class="c">powershell -ExecutionPolicy Bypass -File connect.ps1</span>
+Recap — setup summary
+  - Claude Code: MCP 'recap' registered (user scope)
+  - Claude Code: skill 'lecture-notes' installed
+  - Codex: MCP 'recap' written
+Restart Claude Code / Codex to pick up the new server.</pre>
+    </div>
+
+    <p>The script sets up <b>both</b> Claude Code and Codex by default. To do just one:</p>
+    <div class="term" aria-hidden="true">
+      <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+      <pre>&gt; <span class="c">powershell -ExecutionPolicy Bypass -File connect.ps1 -ClaudeOnly</span>
+&gt; <span class="c">powershell -ExecutionPolicy Bypass -File connect.ps1 -CodexOnly</span></pre>
+    </div>
+
+    <div class="callout warn">
+      <b>First capture downloads the Whisper model</b> from the internet once (a few seconds to a couple of minutes). After that, Recap runs fully offline. It runs on the <b>CPU</b> — no GPU or CUDA needed.
+    </div>
+
+    <h3>requirements</h3>
+    <ul>
+      <li>Windows 10 or 11, 64-bit.</li>
+      <li>Claude Code and/or Codex installed. (The <b>lecture-notes</b> skill is Claude Code only — Codex has no skills system, so there you'll get the capture tools and write notes yourself.)</li>
+      <li>Keep <code>Recap.exe</code>, <code>connect.ps1</code> and the <code>skills</code> folder together.</li>
+    </ul>
+
+    <h2>how to use</h2>
+    <ol>
+      <li>Open the lecture in your browser and get ready to play it.</li>
+      <li>In Claude Code, ask it to <b>start a capture</b> (it calls <code>start_capture</code>). Screenshots begin and the transcript starts recording.</li>
+      <li>Play the lecture. Recap keeps one screenshot per slide and transcribes the audio as it goes.</li>
+      <li>When the lecture ends, ask it to <b>stop</b> (<code>stop_capture</code>). Recap finishes the transcript and closes the session.</li>
+      <li>Ask for <b>notes</b> — the <b>lecture-notes</b> skill reads the session folder and writes mind-map style notes with a recall sheet.</li>
+    </ol>
+
+    <div class="term" aria-hidden="true">
+      <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+      <pre>you:  start capturing this lecture
+<span class="c">claude →</span> start_capture(name="thermo-week3")  ✓ recording…
+you:  stop
+<span class="c">claude →</span> stop_capture()  ✓ transcript + 24 slides saved
+you:  make notes
+<span class="c">claude →</span> notes.md written — summary, diagrams, recall sheet</pre>
+    </div>
+
+    <h2>troubleshooting</h2>
+    <ul>
+      <li><b>The tools don't show up.</b> Fully restart Claude Code / Codex after running <code>connect.ps1</code>.</li>
+      <li><b>"claude CLI not on PATH."</b> The script prints the exact <code>claude mcp add</code> command to paste once — or just use Codex.</li>
+      <li><b>No audio in the transcript.</b> Recap records your system's playback audio — make sure the lecture is actually playing out loud (not muted).</li>
+      <li><b>Sessions pile up.</b> They're saved in a <code>sessions</code> folder next to <code>Recap.exe</code>; delete old ones anytime.</li>
+    </ul>
+
+    <div class="dl-row">
+      <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/Recap.zip">download Recap.zip</a>
+      <a class="btn secondary" href="index.html">← all tools</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

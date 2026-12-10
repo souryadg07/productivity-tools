@@ -3,101 +3,135 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Sourya's Tools</title>
+<title>study tools · by sourya</title>
+<meta name="description" content="Four tiny free Windows apps for cleaner lecture notes: GlowUp, Mashup, SlideGrab and Recap. No sign-ups, no fees." />
+
+<!-- social -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="study tools · by sourya" />
+<meta property="og:description" content="Free Windows apps for cleaner lecture notes: clean up PDFs, merge them, grab slides, turn lectures into notes." />
+<meta property="og:image" content="https://souryadg07.github.io/productivity-tools/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="study tools · by sourya" />
+<meta name="twitter:description" content="Free Windows apps for cleaner lecture notes." />
+<meta name="twitter:image" content="https://souryadg07.github.io/productivity-tools/assets/og.png" />
+
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Sourya's Productivity Tools</h1>
-    <p>Small, free tools for studying and everyday tasks. Download and run — no accounts, nothing to pay.</p>
-  </header>
 
-  <div class="banner">
-    The downloads are <b>Windows apps</b> — double-click to run, no installation.
-    One tool runs right here in your browser. Everything is open source on GitHub.
-  </div>
+<nav class="nav">
+  <span class="brand">study tools<span class="dot">.</span></span>
+  <a class="ghost" href="https://github.com/souryadg07" rel="noopener">github ↗</a>
+</nav>
 
-  <div class="grid">
+<main class="wrap">
 
-    <!-- PDF2BW -->
-    <div class="card">
-      <div class="meta">Windows app</div>
-      <h2>PDF2BW</h2>
-      <div class="desc">
-        Clean up lecture-screenshot PDFs: turn black backgrounds white, pack
-        several slides per sheet, add a spiral-binding margin — and merge PDFs
-        losslessly. Drag, drop, done.
+  <section class="hero">
+    <span class="tag">free · windows · open source</span>
+    <h1>lecture notes, <span class="hl">minus the pain</span>.</h1>
+    <p>Four tiny apps I built for myself — clean up messy PDFs, merge them, grab slides, and turn whole lectures into notes. No sign-ups, no fees. Download and go.</p>
+  </section>
+
+  <section class="tools" aria-label="tools">
+
+    <!-- GlowUp -->
+    <article class="card lemon">
+      <span class="chip">pdf cleaner</span>
+      <h2>GlowUp</h2>
+      <p class="sub">Give your lecture screenshots a glow-up: black backgrounds → clean white, slides packed 1–6 per sheet, optional binding margin. Lighter files, cheaper prints.</p>
+      <div class="frame">
+        <img src="assets/glowup.webp" width="576" height="419" loading="lazy"
+             alt="The GlowUp app window: a drop zone for PDFs with slides-per-sheet, quality and binding-margin options." />
       </div>
+      <ol class="steps">
+        <li><span class="n">1</span><span>Download <b>GlowUp.exe</b>.</span></li>
+        <li><span class="n">2</span><span>Double-click it. (Windows SmartScreen? → <b>More info → Run anyway</b>.)</span></li>
+        <li><span class="n">3</span><span>Drop your PDFs in, pick your options, save.</span></li>
+      </ol>
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/souryadg07/pdf_tools/releases/latest/download/PDF2BW.exe">Download .exe</a>
-        <a class="btn btn-ghost" href="https://github.com/souryadg07/pdf_tools">Source</a>
+        <a class="btn primary" href="https://github.com/souryadg07/pdf_tools/releases/latest/download/GlowUp.exe">download .exe</a>
+        <a class="btn secondary" href="https://github.com/souryadg07/pdf_tools" rel="noopener">source</a>
       </div>
-    </div>
+    </article>
 
-    <!-- NPTEL -->
-    <div class="card">
-      <div class="meta">Windows app</div>
-      <h2>NPTEL Slide Extractor</h2>
-      <div class="desc">
-        Turn an NPTEL transcript PDF into a PDF of just the slides. Works
-        offline, or rebuild the slides in HD from the lecture's YouTube videos.
+    <!-- Mashup -->
+    <article class="card pink">
+      <span class="chip">pdf merger</span>
+      <h2>Mashup</h2>
+      <p class="sub">Mash a pile of PDFs into one. Drag to set the order, hit save. Lossless — pages are copied as-is, so nothing gets blurry or re-compressed.</p>
+      <div class="frame">
+        <img src="assets/mashup.webp" width="496" height="459" loading="lazy"
+             alt="The Mashup app window: a list of PDFs to add, reorder and merge into one file." />
       </div>
+      <ol class="steps">
+        <li><span class="n">1</span><span>Download <b>Mashup.exe</b>.</span></li>
+        <li><span class="n">2</span><span>Double-click to open.</span></li>
+        <li><span class="n">3</span><span>Add PDFs, drag to reorder, <b>Merge &amp; Save</b>.</span></li>
+      </ol>
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/NPTEL-Slides.exe">Download .exe</a>
-        <a class="btn btn-ghost" href="https://github.com/souryadg07/productivity-tools/tree/main/nptel-slide-extractor">Source</a>
+        <a class="btn primary" href="https://github.com/souryadg07/pdf_tools/releases/latest/download/Mashup.exe">download .exe</a>
+        <a class="btn secondary" href="https://github.com/souryadg07/pdf_tools" rel="noopener">source</a>
       </div>
-    </div>
+    </article>
 
-    <!-- YouTube screenshot -->
-    <div class="card">
-      <div class="meta">Runs in your browser</div>
-      <h2>YouTube Screenshot Tool</h2>
-      <div class="desc">
-        Capture frames from any video while you watch — on demand or every few
-        seconds — and save them as PNGs. Nothing is uploaded; it all stays on
-        your machine.
+    <!-- SlideGrab -->
+    <article class="card blue">
+      <span class="chip">nptel 📸</span>
+      <h2>SlideGrab</h2>
+      <p class="sub">Turn an NPTEL transcript PDF into a PDF of just the slides. Works offline — or rebuild the slides in HD straight from the lecture's YouTube videos.</p>
+      <div class="frame">
+        <img src="assets/slidegrab.webp" width="516" height="459" loading="lazy"
+             alt="The SlideGrab app window: drop an NPTEL transcript PDF to extract its slides, with an HD-via-YouTube tab." />
       </div>
+      <ol class="steps">
+        <li><span class="n">1</span><span>Download <b>SlideGrab.exe</b>.</span></li>
+        <li><span class="n">2</span><span>Double-click to open.</span></li>
+        <li><span class="n">3</span><span>Drop an NPTEL PDF → get a slides-only PDF.</span></li>
+      </ol>
       <div class="actions">
-        <a class="btn btn-primary" href="youtube.html">Open tool</a>
-        <a class="btn btn-ghost" href="https://github.com/souryadg07/productivity-tools/tree/main/youtube-screenshot-tool">Source</a>
+        <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/SlideGrab.exe">download .exe</a>
+        <a class="btn secondary" href="https://github.com/souryadg07/productivity-tools/tree/main/nptel-slide-extractor" rel="noopener">source</a>
       </div>
-    </div>
+    </article>
 
-    <!-- Lecture capture MCP -->
-    <div class="card">
-      <div class="meta">For Claude Code / Codex</div>
-      <h2>Lecture Capture MCP</h2>
-      <div class="desc">
-        Records a lecture playing in your browser — system audio to a local
-        Whisper transcript plus de-duplicated screenshots — and turns it into
-        study notes. Includes a one-click connect script.
+    <!-- Recap -->
+    <article class="card mint">
+      <span class="chip">for claude code / codex</span>
+      <h2>Recap</h2>
+      <p class="sub">Records a lecture playing in your browser — audio → a local transcript, plus de-duplicated screenshots — then turns it into study notes. Plugs into Claude Code &amp; Codex.</p>
+      <div class="term" aria-hidden="true">
+        <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+        <pre>&gt; <span class="c">powershell -ExecutionPolicy Bypass -File connect.ps1</span>
+Recap — setup summary
+  - Claude Code: MCP 'recap' registered
+  - Claude Code: skill 'lecture-notes' installed
+  - Codex: MCP 'recap' written</pre>
       </div>
+      <ol class="steps">
+        <li><span class="n">1</span><span>Download <b>Recap.zip</b> and unzip it.</span></li>
+        <li><span class="n">2</span><span>Right-click <b>connect.ps1</b> → <b>Run with PowerShell</b>.</span></li>
+        <li><span class="n">3</span><span>Restart Claude Code / Codex — <b>start_capture</b> is ready.</span></li>
+      </ol>
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/lecture-capture-mcp.zip">Download</a>
-        <a class="btn btn-ghost" href="https://github.com/souryadg07/productivity-tools/tree/main/lecture-capture-mcp">Source</a>
+        <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/Recap.zip">download .zip</a>
+        <a class="btn secondary" href="https://github.com/souryadg07/productivity-tools/tree/main/lecture-capture-mcp" rel="noopener">source</a>
       </div>
-      <div class="note">First run downloads the Whisper model once (needs internet); then it's offline, CPU-only.</div>
-    </div>
+      <p class="note">First capture downloads the Whisper model once (needs internet); after that it's offline, CPU-only.</p>
+    </article>
 
-    <!-- sync-profiles skill -->
-    <div class="card">
-      <div class="meta">Claude Code skill</div>
-      <h2>sync-profiles</h2>
-      <div class="desc">
-        A Claude Code skill that keeps a GitHub profile, CV, resume and LinkedIn
-        in step as projects change. Nothing to install — just the skill files.
-      </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/souryadg07/productivity-tools/tree/main/skills/sync-profiles">View on GitHub</a>
-      </div>
-    </div>
-
-  </div>
+  </section>
 
   <footer>
-    Built by Sourya · <a href="https://github.com/souryadg07">github.com/souryadg07</a>
+    <span>built by sourya · for students, by a student</span>
+    <a href="https://github.com/souryadg07" rel="noopener">github.com/souryadg07</a>
   </footer>
-</div>
+
+</main>
 </body>
 </html>

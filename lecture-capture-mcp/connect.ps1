@@ -1,11 +1,11 @@
 <#
-  connect.ps1 — wire the Lecture Capture MCP into Claude Code and/or Codex.
+  connect.ps1 — wire Recap (the lecture-capture MCP) into Claude Code and/or Codex.
 
-  Run it from the folder that holds lecture-capture.exe:
+  Run it from the folder that holds Recap.exe:
       powershell -ExecutionPolicy Bypass -File connect.ps1
 
   What it does (each step is independent and safe to re-run):
-    - Registers lecture-capture.exe as an MCP server named "lecture-capture"
+    - Registers Recap.exe as an MCP server named "recap"
       for Claude Code (user scope) and for Codex (~/.codex/config.toml).
     - Installs the companion "lecture-notes" skill for Claude Code
       (~/.claude/skills/lecture-notes). Codex has no skills system, so this
@@ -20,11 +20,11 @@ param(
 )
 
 $ErrorActionPreference = 'Continue'
-$name = 'lecture-capture'
-$exe  = Join-Path $PSScriptRoot 'lecture-capture.exe'
+$name = 'recap'
+$exe  = Join-Path $PSScriptRoot 'Recap.exe'
 
 if (-not (Test-Path $exe)) {
-    Write-Host "ERROR: lecture-capture.exe not found next to this script ($PSScriptRoot)." -ForegroundColor Red
+    Write-Host "ERROR: Recap.exe not found next to this script ($PSScriptRoot)." -ForegroundColor Red
     Write-Host "Put connect.ps1 in the same folder as the exe and run it again."
     exit 1
 }
@@ -91,7 +91,7 @@ args = []
 
 # --------------------------------------------------------------------- summary
 Write-Host ""
-Write-Host "Lecture Capture MCP — setup summary" -ForegroundColor Cyan
+Write-Host "Recap — setup summary" -ForegroundColor Cyan
 foreach ($r in $results) { Write-Host "  - $r" }
 Write-Host ""
 Write-Host "Restart Claude Code / Codex to pick up the new server."

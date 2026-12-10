@@ -249,7 +249,7 @@ class HdTab(QWidget):
 class MainWindow(QWidget):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("NPTEL Slide Extractor")
+        self.setWindowTitle("SlideGrab 📸 — NPTEL slide grabber")
         self.setStyleSheet(STYLE)
         tabs = QTabWidget()
         tabs.addTab(OfflineTab(), "From PDF (offline)")

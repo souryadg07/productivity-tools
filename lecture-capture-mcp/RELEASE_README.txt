@@ -1,8 +1,8 @@
-Lecture Capture MCP — Windows package
-=====================================
+Recap — lecture capture for Claude Code / Codex (Windows)
+========================================================
 
 What's inside
-  lecture-capture.exe          The MCP server (CPU-only, single file).
+  Recap.exe                    The MCP server (CPU-only, single file).
   connect.ps1                  Wires it into Claude Code and/or Codex.
   skills\lecture-notes\        The companion skill (installed for Claude Code).
   RELEASE_README.txt           This file.

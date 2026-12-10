@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>study tools · by sourya</title>
+<meta name="description" content="Four tiny free Windows apps for cleaner lecture notes: GlowUp, Mashup, SlideGrab and Recap. No sign-ups, no fees." />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="study tools · by sourya" />
+<meta property="og:description" content="Free Windows apps for cleaner lecture notes: clean up PDFs, merge them, grab slides, turn lectures into notes." />
+<meta property="og:image" content="https://souryadg07.github.io/productivity-tools/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="study tools · by sourya" />
+<meta name="twitter:description" content="Free Windows apps for cleaner lecture notes." />
+<meta name="twitter:image" content="https://souryadg07.github.io/productivity-tools/assets/og.png" />
+
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <span class="brand">study tools<span class="dot">.</span></span>
+  <a class="ghost" href="#tools">the tools ↓</a>
+</nav>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="tag">free · windows · open source</span>
+    <h1>lecture notes, <span class="hl">minus the pain</span>.</h1>
+    <p>Four tiny apps I built for myself — clean up messy PDFs, merge them, grab slides, and turn whole lectures into notes. No sign-ups, no fees. Download and go.</p>
+  </section>
+
+  <section class="tools" id="tools" aria-label="tools">
+
+    <!-- GlowUp -->
+    <article class="card lemon">
+      <div class="viz">
+        <svg viewBox="0 0 360 158" role="img" aria-label="A dark, messy slide PDF goes in; a clean black-and-white PDF with slides packed in a grid comes out.">
+          <!-- input: dark messy page -->
+          <rect x="21" y="27" width="96" height="98" rx="8" fill="#141414"/>
+          <rect x="16" y="22" width="96" height="98" rx="8" fill="#1c1c1c" stroke="#141414" stroke-width="3.5"/>
+          <rect x="16" y="22" width="96" height="15" rx="8" fill="#000"/>
+          <rect x="30" y="52" width="68" height="8" rx="2" fill="#565656"/>
+          <rect x="30" y="68" width="52" height="8" rx="2" fill="#565656"/>
+          <rect x="30" y="84" width="62" height="8" rx="2" fill="#565656"/>
+          <rect x="30" y="100" width="40" height="8" rx="2" fill="#565656"/>
+          <text x="64" y="144" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#444">dark, messy PDF</text>
+          <!-- arrow + verb -->
+          <rect x="149" y="24" width="62" height="26" rx="13" fill="#ffe14d" stroke="#141414" stroke-width="3"/>
+          <text x="180" y="42" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-size="14" font-weight="700" fill="#141414">clean</text>
+          <line x1="124" y1="74" x2="232" y2="74" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="230,65 246,74 230,83" fill="#141414"/>
+          <!-- output: clean grid page -->
+          <rect x="249" y="27" width="96" height="98" rx="8" fill="#141414"/>
+          <rect x="244" y="22" width="96" height="98" rx="8" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+          <rect x="254" y="33" width="38" height="33" fill="#ffe14d" stroke="#141414" stroke-width="2.5"/>
+          <rect x="300" y="33" width="38" height="33" fill="#ffe14d" stroke="#141414" stroke-width="2.5"/>
+          <rect x="254" y="73" width="38" height="33" fill="#ffe14d" stroke="#141414" stroke-width="2.5"/>
+          <rect x="300" y="73" width="38" height="33" fill="#ffe14d" stroke="#141414" stroke-width="2.5"/>
+          <text x="292" y="144" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#444">clean, packed B&amp;W</text>
+        </svg>
+      </div>
+      <div class="row"><span class="chip">pdf cleaner</span><h2>GlowUp</h2></div>
+      <p class="sub">Black backgrounds become clean white, and slides pack 1–6 per sheet — lighter files, cheaper prints. Optional binding margin.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/GlowUp.exe">download .exe</a>
+        <a class="btn secondary" href="glowup.html">how it works →</a>
+      </div>
+    </article>
+
+    <!-- Mashup -->
+    <article class="card pink">
+      <div class="viz">
+        <svg viewBox="0 0 360 158" role="img" aria-label="Several separate PDFs go in; one merged PDF comes out.">
+          <!-- input: fanned stack -->
+          <rect x="37" y="37" width="74" height="88" rx="6" fill="#141414"/>
+          <rect x="32" y="33" width="74" height="88" rx="6" fill="#fff" stroke="#141414" stroke-width="3"/>
+          <rect x="22" y="26" width="74" height="88" rx="6" fill="#ffd4e6" stroke="#141414" stroke-width="3"/>
+          <rect x="12" y="19" width="74" height="88" rx="6" fill="#ff5ca2" stroke="#141414" stroke-width="3"/>
+          <rect x="24" y="33" width="46" height="7" rx="2" fill="#fff"/>
+          <rect x="24" y="47" width="38" height="7" rx="2" fill="#fff"/>
+          <rect x="24" y="61" width="44" height="7" rx="2" fill="#fff"/>
+          <text x="58" y="144" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#444">a pile of PDFs</text>
+          <!-- arrow + verb -->
+          <rect x="147" y="24" width="66" height="26" rx="13" fill="#ff5ca2" stroke="#141414" stroke-width="3"/>
+          <text x="180" y="42" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-size="14" font-weight="700" fill="#fff">merge</text>
+          <line x1="124" y1="74" x2="232" y2="74" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="230,65 246,74 230,83" fill="#141414"/>
+          <!-- output: one doc -->
+          <rect x="261" y="24" width="80" height="101" rx="8" fill="#141414"/>
+          <rect x="256" y="19" width="80" height="101" rx="8" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+          <rect x="268" y="33" width="56" height="7" rx="2" fill="#d7d7d7"/>
+          <rect x="268" y="47" width="48" height="7" rx="2" fill="#d7d7d7"/>
+          <rect x="268" y="61" width="56" height="7" rx="2" fill="#d7d7d7"/>
+          <rect x="268" y="75" width="42" height="7" rx="2" fill="#d7d7d7"/>
+          <rect x="268" y="89" width="52" height="7" rx="2" fill="#d7d7d7"/>
+          <text x="296" y="144" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#444">one merged PDF</text>
+        </svg>
+      </div>
+      <div class="row"><span class="chip">pdf merger</span><h2>Mashup</h2></div>
+      <p class="sub">Mash a pile of PDFs into one, in the order you choose. Lossless — pages are copied as-is, so nothing gets blurry.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/Mashup.exe">download .exe</a>
+        <a class="btn secondary" href="mashup.html">how it works →</a>
+      </div>
+    </article>
+
+    <!-- SlideGrab -->
+    <article class="card blue">
+      <div class="viz">
+        <svg viewBox="0 0 360 158" role="img" aria-label="An NPTEL transcript PDF full of text goes in; a PDF of just the slides comes out.">
+          <!-- input: transcript page -->
+          <rect x="21" y="27" width="96" height="98" rx="8" fill="#141414"/>
+          <rect x="16" y="22" width="96" height="98" rx="8" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+          <rect x="28" y="34" width="72" height="5" rx="2" fill="#cfcfcf"/>
+          <rect x="28" y="44" width="72" height="5" rx="2" fill="#cfcfcf"/>
+          <rect x="28" y="54" width="60" height="5" rx="2" fill="#cfcfcf"/>
+          <rect x="28" y="64" width="40" height="22" fill="#9db7ff" stroke="#141414" stroke-width="2"/>
+          <rect x="28" y="92" width="72" height="5" rx="2" fill="#cfcfcf"/>
+          <rect x="28" y="102" width="56" height="5" rx="2" fill="#cfcfcf"/>
+          <text x="64" y="144" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#444">transcript PDF</text>
+          <!-- arrow + verb -->
+          <rect x="151" y="24" width="58" height="26" rx="13" fill="#4d7cff" stroke="#141414" stroke-width="3"/>
+          <text x="180" y="42" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-size="14" font-weight="700" fill="#fff">grab</text>
+          <line x1="124" y1="74" x2="232" y2="74" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="230,65 246,74 230,83" fill="#141414"/>
+          <!-- output: slides page -->
+          <rect x="249" y="27" width="96" height="98" rx="8" fill="#141414"/>
+          <rect x="244" y="22" width="96" height="98" rx="8" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+          <rect x="255" y="33" width="74" height="36" fill="#4d7cff" stroke="#141414" stroke-width="2.5"/>
+          <rect x="255" y="75" width="74" height="36" fill="#4d7cff" stroke="#141414" stroke-width="2.5"/>
+          <text x="292" y="144" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#444">slides only</text>
+        </svg>
+      </div>
+      <div class="row"><span class="chip">nptel 📸</span><h2>SlideGrab</h2></div>
+      <p class="sub">Pull just the slides out of an NPTEL transcript PDF. Works offline — or rebuild them in HD from the lecture's YouTube videos.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/SlideGrab.exe">download .exe</a>
+        <a class="btn secondary" href="slidegrab.html">how it works →</a>
+      </div>
+    </article>
+
+    <!-- Recap -->
+    <article class="card mint">
+      <div class="viz">
+        <svg viewBox="0 0 360 158" role="img" aria-label="A lecture playing in your browser goes in; study notes in markdown come out.">
+          <!-- input: browser with video -->
+          <rect x="21" y="32" width="100" height="78" rx="8" fill="#141414"/>
+          <rect x="16" y="27" width="100" height="78" rx="8" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+          <rect x="16" y="27" width="100" height="16" rx="8" fill="#eee"/>
+          <circle cx="26" cy="35" r="2.6" fill="#ff5f56"/><circle cx="35" cy="35" r="2.6" fill="#ffbd2e"/><circle cx="44" cy="35" r="2.6" fill="#27c93f"/>
+          <rect x="26" y="50" width="80" height="47" rx="4" fill="#1c1c1c"/>
+          <polygon points="58,62 58,86 78,74" fill="#fff"/>
+          <text x="66" y="144" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#444">a playing lecture</text>
+          <!-- arrow + verb -->
+          <rect x="145" y="24" width="70" height="26" rx="13" fill="#3ddc97" stroke="#141414" stroke-width="3"/>
+          <text x="180" y="42" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="700" fill="#141414">capture</text>
+          <line x1="124" y1="74" x2="232" y2="74" stroke="#141414" stroke-width="6" stroke-linecap="round"/>
+          <polygon points="230,65 246,74 230,83" fill="#141414"/>
+          <!-- output: notes doc -->
+          <rect x="249" y="24" width="92" height="101" rx="8" fill="#141414"/>
+          <rect x="244" y="19" width="92" height="101" rx="8" fill="#fff" stroke="#141414" stroke-width="3.5"/>
+          <rect x="256" y="31" width="44" height="9" rx="2" fill="#3ddc97"/>
+          <circle cx="259" cy="54" r="3" fill="#3ddc97"/><rect x="267" y="51" width="56" height="6" rx="2" fill="#d7d7d7"/>
+          <circle cx="259" cy="70" r="3" fill="#3ddc97"/><rect x="267" y="67" width="48" height="6" rx="2" fill="#d7d7d7"/>
+          <circle cx="259" cy="86" r="3" fill="#3ddc97"/><rect x="267" y="83" width="56" height="6" rx="2" fill="#d7d7d7"/>
+          <circle cx="259" cy="102" r="3" fill="#3ddc97"/><rect x="267" y="99" width="40" height="6" rx="2" fill="#d7d7d7"/>
+          <text x="290" y="144" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#444">study notes (.md)</text>
+        </svg>
+      </div>
+      <div class="row"><span class="chip">claude code / codex</span><h2>Recap</h2></div>
+      <p class="sub">Records a lecture in your browser — audio to a local transcript plus de-duplicated screenshots — then turns it into study notes.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/Recap.zip">download .zip</a>
+        <a class="btn secondary" href="recap.html">how it works →</a>
+      </div>
+    </article>
+
+  </section>
+
+  <footer>
+    <span>built by sourya · for students, by a student</span>
+    <a href="https://github.com/souryadg07" rel="noopener">github.com/souryadg07</a>
+  </footer>
+
+</main>
+</body>
+</html>

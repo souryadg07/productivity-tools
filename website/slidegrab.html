@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SlideGrab — guide · study tools</title>
+<meta name="description" content="How to install and use SlideGrab: turn an NPTEL transcript PDF into a PDF of just the slides, offline or in HD from YouTube." />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <span class="brand">study tools<span class="dot">.</span></span>
+  <a class="ghost" href="index.html">← all tools</a>
+</nav>
+
+<main class="wrap">
+
+  <header class="guide-hero blue">
+    <span class="chip">nptel 📸</span>
+    <h1>SlideGrab</h1>
+    <p>Turn an NPTEL transcript PDF into a clean PDF of just the slides — no walls of transcript text. Works offline from the PDF itself, or rebuilds the slides in crisp HD straight from the lecture's YouTube videos.</p>
+    <div class="dl-row">
+      <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/SlideGrab.exe">download SlideGrab.exe</a>
+    </div>
+  </header>
+
+  <div class="doc">
+
+    <div class="frame shot">
+      <img src="assets/slidegrab.webp" width="516" height="459"
+           alt="The SlideGrab window with two tabs — 'From PDF (offline)' and 'HD via YouTube' — and a drop area for a transcript PDF." />
+    </div>
+
+    <h2>what it does</h2>
+    <p>NPTEL transcript PDFs bury the slides inside pages of text. SlideGrab pulls out just the slide images and builds a new, slides-only PDF. Two ways:</p>
+    <ul>
+      <li><b>From PDF (offline)</b> — extracts the slide screenshots already embedded in the transcript PDF. Fast, no internet.</li>
+      <li><b>HD via YouTube</b> — if the embedded images are low quality, it grabs the matching frames from the lecture's YouTube videos for a sharp result.</li>
+    </ul>
+
+    <h2>install</h2>
+    <ol>
+      <li>Click <a href="https://github.com/souryadg07/productivity-tools/releases/latest/download/SlideGrab.exe"><b>download SlideGrab.exe</b></a> (about 175 MB — it bundles the video tools).</li>
+      <li>Double-click it. Nothing to install.</li>
+    </ol>
+    <div class="callout warn">
+      <b>Windows SmartScreen warning?</b> The app isn't code-signed. Click <b>More info → Run anyway</b>.
+    </div>
+    <h3>requirements</h3>
+    <ul>
+      <li>Windows 10 or 11, 64-bit.</li>
+      <li>Offline mode needs nothing extra. HD mode needs an internet connection.</li>
+    </ul>
+
+    <h2>how to use — from PDF (offline)</h2>
+    <ol>
+      <li>Open SlideGrab and stay on the <b>From PDF (offline)</b> tab.</li>
+      <li><b>Drop your NPTEL transcript PDF</b> onto the window (or click to browse).</li>
+      <li>It extracts the slides and saves <code>yourfile_slides.pdf</code> next to the original. The status line tells you how many slides it found.</li>
+    </ol>
+
+    <h2>how to use — HD via YouTube</h2>
+    <ol>
+      <li>Switch to the <b>HD via YouTube</b> tab.</li>
+      <li>Click <b>Choose transcript PDF…</b> and pick the same transcript.</li>
+      <li>Paste the lecture's <b>YouTube links</b>, one per line. If a link belongs to a specific lecture number, write it as <code>3=https://youtu.be/…</code>.</li>
+      <li>Click <b>Make HD slides</b>. It downloads the video, grabs the slide frames, and saves <code>yourfile_clear_slides.pdf</code>. This takes a while and needs internet.</li>
+    </ol>
+    <div class="callout info">
+      Only have the transcript? The offline tab is all you need. Use HD mode when the built-in screenshots look blurry.
+    </div>
+
+    <h2>troubleshooting</h2>
+    <ul>
+      <li><b>"No slides found."</b> The PDF probably isn't an NPTEL transcript with embedded slide screenshots.</li>
+      <li><b>HD mode finished with nothing.</b> Check the YouTube links actually match the lectures in that PDF; a wrong link grabs the wrong frames.</li>
+      <li><b>Nothing happens when I double-click.</b> Give it several seconds the first time — it's a big single-file app and unpacks before opening.</li>
+    </ul>
+
+    <div class="dl-row">
+      <a class="btn primary" href="https://github.com/souryadg07/productivity-tools/releases/latest/download/SlideGrab.exe">download SlideGrab.exe</a>
+      <a class="btn secondary" href="index.html">← all tools</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>
